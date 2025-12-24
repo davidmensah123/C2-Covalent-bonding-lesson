@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covalent Bonding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains+Mono', monospace; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #334155;
+            border-radius: 2px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 scroll-smooth">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white p-8 shadow-xl">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <h1 class="text-5xl font-black tracking-tighter uppercase">COVALENT BONDING</h1>
+            <div class="flex flex-wrap justify-center gap-2" id="keyword-pills">
+                <!-- Keywords injected by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <div class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-md border-b border-gray-200">
+        <div class="max-w-6xl mx-auto flex overflow-x-auto py-2 px-4 no-scrollbar">
+            <button onclick="scrollToId('definition')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Definition</button>
+            <button onclick="scrollToId('formation')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Formation</button>
+            <button onclick="scrollToId('theory')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Theory</button>
+            <button onclick="scrollToId('examples')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Examples</button>
+            <button onclick="scrollToId('simulator')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Bonding Lab</button>
+            <button onclick="scrollToId('polymers')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Polymers</button>
+            <button onclick="scrollToId('progress')" class="flex items-center gap-2 px-6 py-3 text-xs font-black text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap uppercase tracking-widest">Progress Check</button>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto mt-8 px-4 space-y-16">
+        
+        <!-- Definition Section -->
+        <section id="definition" class="scroll-mt-24 space-y-6">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-black text-gray-800 mb-6 flex items-center gap-3">
+                    Definition
+                </h2>
+                <div class="bg-indigo-50 p-6 rounded-2xl border-l-8 border-indigo-500 mb-8">
+                    <p class="text-2xl font-bold text-indigo-900 leading-tight">
+                        Covalent bonding is when <span class="text-indigo-600 underline decoration-wavy">non-metals</span> share outer pairs of electrons.
+                    </p>
+                </div>
+                
+                <h3 class="text-xl font-black text-gray-400 uppercase tracking-widest mb-4">Keyword Root Meanings</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-blue-600 font-black text-3xl">Co-</span>
+                            <p class="text-gray-500 font-bold uppercase text-xs mt-1">Prefix</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-black text-gray-700 uppercase">Sharing</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-red-600 font-black text-3xl">-Valent</span>
+                            <p class="text-gray-500 font-bold uppercase text-xs mt-1">Suffix</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-black text-gray-700 uppercase">Outer Shell</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: How Covalent Bonding is Formed -->
+        <section id="formation" class="scroll-mt-24 space-y-6">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-black text-gray-800 mb-6">How Covalent Bonds Form</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-black mb-4">1</div>
+                        <h4 class="font-bold text-blue-900 mb-2">Non-Metal Atoms</h4>
+                        <p class="text-sm text-blue-800">Two non-metal atoms with incomplete outer shells approach each other.</p>
+                    </div>
+                    <div class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100">
+                        <div class="w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black mb-4">2</div>
+                        <h4 class="font-bold text-indigo-900 mb-2">Electron Sharing</h4>
+                        <p class="text-sm text-indigo-800">Instead of transferring electrons, they <strong>share pairs</strong>. Each atom brings enough electrons to fill its gap.</p>
+                    </div>
+                    <div class="p-6 bg-green-50 rounded-2xl border border-green-100">
+                        <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-black mb-4">3</div>
+                        <h4 class="font-bold text-green-900 mb-2">Stable Octet</h4>
+                        <p class="text-sm text-green-800">Sharing allows both atoms to achieve a stable full outer shell (usually 8 electrons, or 2 for Hydrogen).</p>
+                    </div>
+                </div>
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200 italic text-slate-600">
+                    "Think of it as a collaborative arrangement: atoms remain connected because they are both relying on the same shared electrons to be stable."
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section id="theory" class="scroll-mt-24">
+             <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-black text-gray-800 mb-6 flex items-center gap-3">
+                    Electrostatic Attraction
+                </h2>
+                <p class="text-xl text-gray-600 mb-10 leading-relaxed">A covalent bond is held together by the <strong>electrostatic force</strong> between the positive nuclei of the atoms and the negative shared electrons in the overlap area.</p>
+                <div class="bg-slate-900 rounded-[40px] p-16 flex justify-center border-8 border-slate-800 relative overflow-hidden">
+                   <div class="flex items-center gap-24 relative z-10">
+                      <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center font-bold text-white text-3xl shadow-2xl border-4 border-red-400 transition-all hover:scale-110 cursor-pointer">+</div>
+                      <div class="flex flex-col gap-4">
+                         <div class="w-6 h-6 bg-yellow-400 rounded-full shadow-[0_0_20px_gold] animate-bounce"></div>
+                         <div class="w-6 h-6 bg-yellow-400 rounded-full shadow-[0_0_20px_gold] animate-bounce" style="animation-delay: 0.15s"></div>
+                      </div>
+                      <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center font-bold text-white text-3xl shadow-2xl border-4 border-red-400 transition-all hover:scale-110 cursor-pointer">+</div>
+                   </div>
+                   <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle,white_1px,transparent_1px)] bg-[length:30px_30px]"></div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="examples" class="space-y-8 scroll-mt-24">
+             <h2 class="text-3xl font-black text-gray-800 flex items-center gap-3">
+                Examples of Covalent Bonding
+             </h2>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="examples-grid">
+                <!-- Example cards injected by JS -->
+             </div>
+        </section>
+
+        <!-- Simulator Section -->
+        <section id="simulator" class="space-y-6 scroll-mt-24">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-200">
+              <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b pb-4 border-gray-100">
+                <h2 class="text-2xl font-black text-gray-800 uppercase tracking-widest">Bonding Lab</h2>
+                <div class="flex flex-wrap gap-2 bg-gray-100 p-1 rounded-2xl" id="sim-controls">
+                    <button onclick="setSimTarget('H2')" class="sim-target-btn px-4 py-2 rounded-xl text-xs font-black transition-all bg-white shadow-sm text-blue-600" data-target="H2">H2</button>
+                    <button onclick="setSimTarget('HCl')" class="sim-target-btn px-4 py-2 rounded-xl text-xs font-black transition-all text-gray-500 hover:text-gray-700" data-target="HCl">HCl</button>
+                    <button onclick="setSimTarget('O2')" class="sim-target-btn px-4 py-2 rounded-xl text-xs font-black transition-all text-gray-500 hover:text-gray-700" data-target="O2">O2</button>
+                    <button onclick="setSimTarget('H2O')" class="sim-target-btn px-4 py-2 rounded-xl text-xs font-black transition-all text-gray-500 hover:text-gray-700" data-target="H2O">H2O</button>
+                </div>
+              </div>
+
+              <div class="bg-slate-900 rounded-[40px] relative h-[500px] overflow-hidden border-8 border-slate-800 shadow-2xl">
+                <svg id="sim-svg" width="100%" height="100%" viewBox="0 0 600 400">
+                    <!-- Atoms and bonds injected by JS -->
+                </svg>
+
+                <div class="absolute bottom-6 left-0 right-0 flex flex-col items-center gap-4 px-8">
+                  <div class="bg-black/60 backdrop-blur-md p-4 rounded-2xl border border-white/10 w-full max-w-sm text-center">
+                    <p id="sim-msg" class="text-white text-[10px] mb-3 flex items-center justify-center gap-2 font-black uppercase tracking-widest">Drag atoms closer</p>
+                    <input type="range" id="sim-slider" min="0" max="100" value="0" class="w-full accent-blue-500 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer" oninput="updateOverlap(this.value)">
+                  </div>
+                  <div class="flex gap-2">
+                    <button id="share-btn" onclick="sharePair()" class="bg-green-600 hover:bg-green-500 disabled:opacity-30 text-white px-8 py-3 rounded-full font-black shadow-lg transition-all text-xs tracking-widest">SHARE PAIR</button>
+                    <button onclick="resetSim()" class="bg-slate-700 text-white px-5 py-3 rounded-full border border-white/10 hover:bg-slate-600 transition-all shadow-lg">RESET</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Dashboard -->
+              <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                 <div class="bg-blue-50 p-6 rounded-3xl border border-blue-100 text-center">
+                    <p class="text-[10px] uppercase font-black text-blue-400 mb-1 tracking-wider">Shared e⁻</p>
+                    <p id="stat-shared" class="text-4xl font-black text-blue-600 leading-none">0</p>
+                 </div>
+                 <div class="bg-amber-50 p-6 rounded-3xl border border-amber-100 col-span-3">
+                    <p class="text-[10px] uppercase font-black text-amber-500 mb-3 tracking-widest">Shell Stability Status</p>
+                    <div id="stat-checks" class="flex flex-wrap gap-2">
+                        <!-- Stability check chips injected by JS -->
+                    </div>
+                 </div>
+              </div>
+            </div>
+        </section>
+
+        <!-- Polymers Section -->
+        <section id="polymers" class="scroll-mt-24">
+          <div class="bg-white p-10 rounded-[40px] shadow-sm border border-gray-200">
+             <h2 class="text-3xl font-black text-gray-800 mb-8 flex items-center gap-3">
+                Polymer Chains
+             </h2>
+             
+             <div class="mb-8">
+                <h3 class="text-xl font-black text-gray-400 uppercase tracking-widest mb-4">Word Origins</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 flex flex-col items-center text-center">
+                        <span class="text-indigo-600 font-black text-2xl">Poly-</span>
+                        <span class="text-indigo-900 font-bold uppercase text-xs mt-1">Many</span>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100 flex flex-col items-center text-center">
+                        <span class="text-blue-600 font-black text-2xl">Mono-</span>
+                        <span class="text-blue-900 font-bold uppercase text-xs mt-1">One</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex flex-col items-center text-center">
+                        <span class="text-slate-600 font-black text-2xl">-mer</span>
+                        <span class="text-slate-900 font-bold uppercase text-xs mt-1">Part / Unit</span>
+                    </div>
+                </div>
+             </div>
+
+             <div class="grid md:grid-cols-2 gap-12 pt-8 border-t border-slate-100">
+                <div class="space-y-6">
+                  <p class="text-gray-700 text-xl leading-relaxed">Polymers are long chains made of repeating units called <strong>monomers</strong>. Thousands of these units are chemically joined via strong covalent bonds.</p>
+                  <div class="grid grid-cols-2 gap-4">
+                     <div class="bg-green-50 p-6 rounded-3xl border border-green-100 text-center transform transition-transform hover:rotate-1">
+                        <p class="font-black text-green-700 mb-1 text-lg uppercase tracking-tighter">Natural</p>
+                        <p class="text-xs text-green-600 font-bold leading-tight">Wool, Silk, Cotton, Wood</p>
+                     </div>
+                     <div class="bg-blue-50 p-6 rounded-3xl border border-blue-100 text-center transform transition-transform hover:-rotate-1">
+                        <p class="font-black text-blue-700 mb-1 text-lg uppercase tracking-tighter">Synthetic</p>
+                        <p class="text-xs text-blue-600 font-bold leading-tight">Polyethene, PVC, Nylon</p>
+                     </div>
+                  </div>
+                </div>
+                <div class="bg-slate-900 rounded-[40px] p-10 flex flex-col items-center justify-center text-white border-8 border-slate-800 shadow-inner">
+                   <div class="flex items-center gap-4 mb-6 scale-125">
+                      <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center text-[8px] font-black shadow-lg">UNIT</div>
+                      <ChevronRight size={24} class="text-slate-700" />
+                      <div class="flex gap-2">
+                         <div class="w-6 h-6 bg-blue-600 rounded-md shadow-lg animate-pulse"></div>
+                         <div class="w-6 h-6 bg-blue-600 rounded-md shadow-lg animate-pulse" style="animation-delay: 0.1s"></div>
+                         <div class="w-6 h-6 bg-blue-600 rounded-md shadow-lg animate-pulse" style="animation-delay: 0.2s"></div>
+                         <div class="w-6 h-6 bg-blue-600 rounded-md shadow-lg animate-pulse" style="animation-delay: 0.3s"></div>
+                      </div>
+                   </div>
+                   <p class="text-[10px] text-blue-400 font-mono tracking-[0.3em] uppercase font-black">Polymerization</p>
+                </div>
+             </div>
+          </div>
+        </section>
+
+        <!-- Progress Check Task Section (at the bottom) -->
+        <section id="progress" class="scroll-mt-24 pb-12">
+            <div class="bg-white p-10 rounded-[40px] shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-black text-gray-800 mb-8 flex items-center gap-3">
+                    Progress Check Task
+                </h2>
+                
+                <div class="grid gap-8" id="progress-questions">
+                    <!-- Progress check inputs injected by JS -->
+                </div>
+
+                <div class="mt-12 p-6 bg-slate-900 rounded-3xl flex items-center justify-between">
+                    <div class="text-white">
+                        <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Concept Mastery Status</p>
+                        <h4 id="mastery-text" class="text-xl font-bold">Keep Studying</h4>
+                    </div>
+                    <div class="flex gap-2" id="mastery-dots">
+                        <!-- Progress dots injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-6xl mx-auto mt-16 px-4 text-center text-gray-400">
+         <p class="text-[10px] uppercase font-black tracking-[0.5em] mb-2">Chemistry Education Interactive • JavaScript Version</p>
+    </footer>
+
+    <!-- Back to top button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 p-4 bg-white shadow-2xl rounded-full border border-gray-200 text-blue-600 hover:bg-blue-600 hover:text-white transition-all transform hover:scale-110 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rotate-180"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+    </button>
+
+    <script>
+        // --- DATA ---
+        const keywords = ["Non-metals", "Sharing", "Pairs of electrons", "Electrostatic force"];
+        
+        const exampleData = [
+            { name: "Hydrogen", formula: "H2", desc: "Single Bond (2e⁻ shared total)", type: "diatomic", l: "H", r: "H", shared: 1, l_lone: 0, r_lone: 0 },
+            { name: "Oxygen", formula: "O2", desc: "Double Bond (4e⁻ shared total)", type: "diatomic", l: "O", r: "O", shared: 2, l_lone: 4, r_lone: 4 },
+            { name: "Hydrogen Chloride", formula: "HCl", desc: "Single Bond. Cl has 6 lone electrons.", type: "diatomic", l: "H", r: "Cl", shared: 1, l_lone: 0, r_lone: 6 },
+            { name: "Water", formula: "H2O", desc: "Two Single Bonds. O has 4 lone electrons.", type: "triatomic", c: "O", s: "H", c_lone: 4 },
+            { name: "Nitrogen", formula: "N2", desc: "Triple Bond (6e⁻ shared total).", type: "diatomic", l: "N", r: "N", shared: 3, l_lone: 2, r_lone: 2 },
+            { name: "Carbon Dioxide", formula: "CO2", desc: "Two Double Bonds. C shares all 4 valence electrons.", type: "linear_tri", c: "C", s: "O", shared_per: 2, s_lone: 4 }
+        ];
+
+        const simConfigs = {
+            H2: { type: 'diatomic', l: "H", r: "H", lVal: 1, rVal: 1, target: 1, colorL: "#3b82f6", colorR: "#60a5fa", bondType: "Single" },
+            HCl: { type: 'diatomic', l: "H", r: "Cl", lVal: 1, rVal: 7, target: 1, colorL: "#3b82f6", colorR: "#10b981", bondType: "Single" },
+            O2: { type: 'diatomic', l: "O", r: "O", lVal: 6, rVal: 6, target: 2, colorL: "#ef4444", colorR: "#f87171", bondType: "Double" },
+            H2O: { type: 'triatomic', center: "O", side: "H", cVal: 6, sVal: 1, target: 1, colorC: "#ef4444", colorS: "#3b82f6", bondType: "Two Single Bonds" }
+        };
+
+        const progressTasks = [
+            { id: "q1", q: "1. What is covalent bonding?" },
+            { id: "q2", q: "2. What is a polymer?" },
+            { id: "q3", q: "3. State two examples of natural polymers." },
+            { id: "q4", q: "4. How many pairs of valence electrons are shared between the two Nitrogen atoms when they covalently bond in N2?" },
+            { id: "q5", q: "5. How many pairs of valence electrons are shared between the Hydrogen and Chlorine atoms when they bond in HCl?" }
+        ];
+
+        // --- STATE ---
+        let currentSimTarget = 'H2';
+        let currentOverlap = 0;
+        let currentShared = { bond1: 0, bond2: 0 };
+        let progressAnswers = { q1: "", q2: "", q3: "", q4: "", q5: "" };
+
+        // --- CORE LOGIC ---
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function getPos(index, total, radius, cx = 0, cy = 0, startAngle = 0) {
+            if (total === 0) return { x: cx, y: cy };
+            const angle = (startAngle + (index / total) * 360) * (Math.PI / 180);
+            return { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle) };
+        }
+
+        // --- UI RENDERERS ---
+        function initKeywords() {
+            const container = document.getElementById('keyword-pills');
+            container.innerHTML = keywords.map(kw => `
+                <span class="px-3 py-1 bg-white/10 rounded-full text-xs font-bold border border-white/20 uppercase tracking-tighter">${kw}</span>
+            `).join('');
+        }
+
+        function initExamples() {
+            const container = document.getElementById('examples-grid');
+            container.innerHTML = exampleData.map((mol, idx) => `
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 hover:border-blue-400 transition-all flex flex-col group h-full">
+                    <div class="mb-4 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-black text-gray-800 mb-1 leading-none">${mol.name}</h3>
+                            <p class="text-blue-600 font-mono text-xs font-bold uppercase tracking-widest">${mol.formula}</p>
+                        </div>
+                        <div class="bg-slate-100 px-2 py-1 rounded text-[10px] font-black text-slate-500 uppercase tracking-tighter">Lesson Diagram</div>
+                    </div>
+                    <div class="flex-grow bg-slate-50 rounded-2xl border border-gray-100 p-4 mb-4 flex items-center justify-center overflow-hidden">
+                        <svg width="100%" height="150" viewBox="0 0 300 150">
+                            ${renderStaticMolecule(mol)}
+                        </svg>
+                    </div>
+                    <p class="text-sm text-gray-500 font-bold uppercase tracking-tighter mt-auto italic opacity-70 leading-tight">${mol.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderStaticMolecule(mol) {
+            if(mol.type === 'diatomic') {
+                let electrons = '';
+                for(let i=0; i<mol.l_lone; i++) {
+                    const p = getPos(i, mol.l_lone, 55, 120, 75, 130);
+                    electrons += `<circle cx="${p.x}" cy="${p.y}" r="3" fill="#2563eb" />`;
+                }
+                for(let i=0; i<mol.r_lone; i++) {
+                    const p = getPos(i, mol.r_lone, 55, 180, 75, 20);
+                    electrons += `<g transform="translate(${p.x},${p.y})"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="1.5"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="1.5"/></g>`;
+                }
+                for(let i=0; i<mol.shared; i++) {
+                    const y = 75 + (i * 20) - (mol.shared - 1) * 10;
+                    electrons += `<circle cx="142" cy="${y}" r="4" fill="#2563eb" />`;
+                    electrons += `<g transform="translate(158,${y})"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#ea580c" stroke-width="2"/><line x1="4" y1="-4" x2="-4" y2="4" stroke="#ea580c" stroke-width="2"/></g>`;
+                }
+                return `
+                    <circle cx="120" cy="75" r="55" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <circle cx="180" cy="75" r="55" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <text x="100" y="80" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="18" opacity="0.3">${mol.l}</text>
+                    <text x="200" y="80" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="18" opacity="0.3">${mol.r}</text>
+                    ${electrons}
+                `;
+            }
+            if(mol.type === 'triatomic') {
+                return `
+                    <circle cx="150" cy="75" r="60" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <circle cx="100" cy="110" r="40" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <circle cx="200" cy="110" r="40" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <text x="150" y="70" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="20" opacity="0.2">O</text>
+                    <text x="85" y="115" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="14" opacity="0.2">H</text>
+                    <text x="215" y="115" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="14" opacity="0.2">H</text>
+                    <circle cx="125" cy="90" r="4" fill="#2563eb" />
+                    <g transform="translate(135,80)"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="2"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="2"/></g>
+                    <circle cx="175" cy="90" r="4" fill="#2563eb" />
+                    <g transform="translate(165,80)"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="2"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="2"/></g>
+                    <g transform="translate(145,30)"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="2"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="2"/></g>
+                    <g transform="translate(155,30)"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="2"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="2"/></g>
+                    <g transform="translate(145,45)"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="2"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="2"/></g>
+                    <g transform="translate(155,45)"><line x1="-3" y1="-3" x2="3" y2="3" stroke="#ea580c" stroke-width="2"/><line x1="3" y1="-3" x2="-3" y2="3" stroke="#ea580c" stroke-width="2"/></g>
+                `;
+            }
+            if(mol.type === 'linear_tri') {
+                return `
+                    <circle cx="150" cy="75" r="55" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <circle cx="90" cy="75" r="55" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <circle cx="210" cy="75" r="55" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 2" />
+                    <text x="150" y="80" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="18" opacity="0.3">C</text>
+                    <text x="70" y="80" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="18" opacity="0.3">O</text>
+                    <text x="230" y="80" text-anchor="middle" fill="#1e293b" font-weight="900" font-size="18" opacity="0.3">O</text>
+                    <g transform="translate(120,75)">
+                        <circle cx="-5" cy="-10" r="3" fill="#2563eb"/><g transform="translate(5,-10)"><line x1="-2" y1="-2" x2="2" y2="2" stroke="#ea580c" stroke-width="1.5"/><line x1="2" y1="-2" x2="-2" y2="2" stroke="#ea580c" stroke-width="1.5"/></g>
+                        <circle cx="-5" cy="10" r="3" fill="#2563eb"/><g transform="translate(5,10)"><line x1="-2" y1="-2" x2="2" y2="2" stroke="#ea580c" stroke-width="1.5"/><line x1="2" y1="-2" x2="-2" y2="2" stroke="#ea580c" stroke-width="1.5"/></g>
+                    </g>
+                    <g transform="translate(180,75)">
+                        <circle cx="5" cy="-10" r="3" fill="#2563eb"/><g transform="translate(-5,-10)"><line x1="-2" y1="-2" x2="2" y2="2" stroke="#ea580c" stroke-width="1.5"/><line x1="2" y1="-2" x2="-2" y2="2" stroke="#ea580c" stroke-width="1.5"/></g>
+                        <circle cx="5" cy="10" r="3" fill="#2563eb"/><g transform="translate(-5,10)"><line x1="-2" y1="-2" x2="2" y2="2" stroke="#ea580c" stroke-width="1.5"/><line x1="2" y1="-2" x2="-2" y2="2" stroke="#ea580c" stroke-width="1.5"/></g>
+                    </g>
+                `;
+            }
+            return '';
+        }
+
+        function setSimTarget(target) {
+            currentSimTarget = target;
+            currentOverlap = 0;
+            currentShared = { bond1: 0, bond2: 0 };
+            document.querySelectorAll('.sim-target-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
+                btn.classList.add('text-gray-500');
+                if(btn.dataset.target === target) {
+                    btn.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
+                    btn.classList.remove('text-gray-500');
+                }
+            });
+            document.getElementById('sim-slider').value = 0;
+            updateSimUI();
+        }
+
+        function updateOverlap(val) {
+            currentOverlap = parseInt(val);
+            if(currentOverlap <= 70) currentShared = { bond1: 0, bond2: 0 };
+            updateSimUI();
+        }
+
+        function sharePair() {
+            const config = simConfigs[currentSimTarget];
+            if(config.type === 'diatomic') {
+                if(currentShared.bond1 < config.target) currentShared.bond1++;
+            } else {
+                if(currentShared.bond1 === 0) currentShared.bond1 = 1;
+                else if(currentShared.bond2 === 0) currentShared.bond2 = 1;
+            }
+            updateSimUI();
+        }
+
+        function resetSim() { setSimTarget(currentSimTarget); }
+
+        function updateSimUI() {
+            const config = simConfigs[currentSimTarget];
+            const svg = document.getElementById('sim-svg');
+            const msg = document.getElementById('sim-msg');
+            const shareBtn = document.getElementById('share-btn');
+            const totalShared = (currentShared.bond1 + currentShared.bond2) * 2;
+            document.getElementById('stat-shared').innerText = totalShared;
+            
+            if (currentOverlap <= 70) {
+                msg.innerText = "Drag atoms closer until shells overlap";
+                shareBtn.disabled = true;
+            } else {
+                if (config.type === 'diatomic') {
+                    if (currentShared.bond1 < config.target) {
+                        msg.innerText = `Overlap detected! Share electron pairs.`;
+                        shareBtn.disabled = false;
+                    } else {
+                        msg.innerText = `Stable ${config.bondType} Bond Formed!`;
+                        shareBtn.disabled = true;
+                    }
+                } else {
+                    if (currentShared.bond1 === 0 || currentShared.bond2 === 0) {
+                        msg.innerText = "Overlap detected. Bond both Hydrogen atoms.";
+                        shareBtn.disabled = false;
+                    } else {
+                        msg.innerText = "Success! Water molecule (H2O) is stable.";
+                        shareBtn.disabled = true;
+                    }
+                }
+            }
+
+            let content = '';
+            if(config.type === 'diatomic') {
+                const lx = 180 + currentOverlap * 1.2;
+                content += `
+                    <g transform="translate(${lx}, 200)">
+                        <circle r="85" fill="none" stroke="${config.colorL}" stroke-width="2" stroke-dasharray="6 4" opacity="0.4" />
+                        <circle r="25" fill="${config.colorL}" />
+                        <text text-anchor="middle" dy="7" fill="white" font-weight="900" font-size="18">${config.l}</text>
+                        ${Array.from({ length: config.lVal - currentShared.bond1 }).map((_, i) => {
+                            const p = getPos(i, config.lVal, 85, 0, 0, 140);
+                            return `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#60a5fa" />`;
+                        }).join('')}
+                    </g>
+                `;
+                const rx = 420 - currentOverlap * 1.2;
+                content += `
+                    <g transform="translate(${rx}, 200)">
+                        <circle r="85" fill="none" stroke="${config.colorR}" stroke-width="2" stroke-dasharray="6 4" opacity="0.4" />
+                        <circle r="25" fill="${config.colorR}" />
+                        <text text-anchor="middle" dy="7" fill="white" font-weight="900" font-size="18">${config.r}</text>
+                        ${Array.from({ length: config.rVal - currentShared.bond1 }).map((_, i) => {
+                            const p = getPos(i, config.rVal, 85, 0, 0, 40);
+                            return `<g transform="translate(${p.x},${p.y})"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#fbbf24" stroke-width="2.5"/><line x1="4" y1="-4" x2="-4" y2="4" stroke="#fbbf24" stroke-width="2.5"/></g>`;
+                        }).join('')}
+                    </g>
+                `;
+                if(currentOverlap > 70 && currentShared.bond1 > 0) {
+                    content += `<g transform="translate(300, 200)">`;
+                    for(let i=0; i<currentShared.bond1; i++) {
+                        const y = i * 24 - (currentShared.bond1 - 1) * 12;
+                        content += `<circle cx="-10" cy="${y}" r="5" fill="#60a5fa" />`;
+                        content += `<g transform="translate(10,${y})"><line x1="-5" y1="-5" x2="5" y2="5" stroke="#fbbf24" stroke-width="3"/><line x1="5" y1="-5" x2="-5" y2="5" stroke="#fbbf24" stroke-width="3"/></g>`;
+                    }
+                    content += `</g>`;
+                }
+            } else {
+                content += `
+                    <g transform="translate(300, 200)">
+                        <circle r="90" fill="none" stroke="${config.colorC}" stroke-width="2" stroke-dasharray="6 4" opacity="0.4" />
+                        <circle r="30" fill="${config.colorC}" />
+                        <text text-anchor="middle" dy="8" fill="white" font-weight="900" font-size="20">O</text>
+                        ${Array.from({ length: config.cVal - currentShared.bond1 - currentShared.bond2 }).map((_, i) => {
+                            const p = getPos(i, 4, 90, 0, 0, 45);
+                            return `<g transform="translate(${p.x},${p.y})"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#fbbf24" stroke-width="2.5"/><line x1="4" y1="-4" x2="-4" y2="4" stroke="#fbbf24" stroke-width="2.5"/></g>`;
+                        }).join('')}
+                    </g>
+                    <g transform="translate(${150 + currentOverlap * 0.8}, 200)">
+                        <circle r="60" fill="none" stroke="${config.colorS}" stroke-width="2" stroke-dasharray="4 4" opacity="0.4" />
+                        <circle r="20" fill="${config.colorS}" />
+                        <text text-anchor="middle" dy="6" fill="white" font-weight="900" font-size="14">H</text>
+                        ${currentShared.bond1 === 0 ? `<circle cx="60" cy="0" r="4" fill="#60a5fa" />` : ''}
+                    </g>
+                    <g transform="translate(${450 - currentOverlap * 0.8}, 200)">
+                        <circle r="60" fill="none" stroke="${config.colorS}" stroke-width="2" stroke-dasharray="4 4" opacity="0.4" />
+                        <circle r="20" fill="${config.colorS}" />
+                        <text text-anchor="middle" dy="6" fill="white" font-weight="900" font-size="14">H</text>
+                        ${currentShared.bond2 === 0 ? `<circle cx="-60" cy="0" r="4" fill="#60a5fa" />` : ''}
+                    </g>
+                `;
+                if(currentOverlap > 70) {
+                    if(currentShared.bond1 > 0) content += `<g transform="translate(230, 200)"><circle cx="-10" cy="0" r="5" fill="#60a5fa" /><g transform="translate(10,0)"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#fbbf24" stroke-width="2.5"/><line x1="4" y1="-4" x2="-4" y2="4" stroke="#fbbf24" stroke-width="2.5"/></g></g>`;
+                    if(currentShared.bond2 > 0) content += `<g transform="translate(370, 200)"><g transform="translate(-10,0)"><line x1="-4" y1="-4" x2="4" y2="4" stroke="#fbbf24" stroke-width="2.5"/><line x1="4" y1="-4" x2="-4" y2="4" stroke="#fbbf24" stroke-width="2.5"/></g><circle cx="10" cy="0" r="5" fill="#60a5fa" /></g>`;
+                }
+            }
+            svg.innerHTML = content;
+
+            const checkContainer = document.getElementById('stat-checks');
+            let checks = '';
+            if(config.type === 'diatomic') {
+                const multiplier = (currentSimTarget === 'O2' ? 2 : 1);
+                const lFull = config.lVal + (currentShared.bond1 * multiplier) >= (config.l === 'H' ? 2 : 8);
+                const rFull = config.rVal + (currentShared.bond1 * multiplier) >= (config.r === 'H' ? 2 : 8);
+                checks += `<div class="px-4 py-2 rounded-xl text-[10px] font-black ${lFull ? 'bg-green-500 text-white shadow-sm' : 'bg-gray-200 text-gray-400'}">${config.l}: ${config.lVal + (currentShared.bond1 * multiplier)}e⁻</div>`;
+                checks += `<div class="px-4 py-2 rounded-xl text-[10px] font-black ${rFull ? 'bg-green-500 text-white shadow-sm' : 'bg-gray-200 text-gray-400'}">${config.r}: ${config.rVal + (currentShared.bond1 * multiplier)}e⁻</div>`;
+            } else {
+                const oFull = config.cVal + currentShared.bond1 + currentShared.bond2 + 2 >= 8;
+                checks += `<div class="px-4 py-2 rounded-xl text-[10px] font-black ${oFull ? 'bg-green-500 text-white shadow-sm' : 'bg-gray-200 text-gray-400'}">Oxygen Full</div>`;
+                checks += `<div class="px-4 py-2 rounded-xl text-[10px] font-black ${currentShared.bond1 > 0 ? 'bg-green-500 text-white shadow-sm' : 'bg-gray-200 text-gray-400'}">Left H Full</div>`;
+                checks += `<div class="px-4 py-2 rounded-xl text-[10px] font-black ${currentShared.bond2 > 0 ? 'bg-green-500 text-white shadow-sm' : 'bg-gray-200 text-gray-400'}">Right H Full</div>`;
+            }
+            checkContainer.innerHTML = checks;
+        }
+
+        function initProgressCheck() {
+            const container = document.getElementById('progress-questions');
+            container.innerHTML = progressTasks.map(task => `
+                <div class="space-y-3">
+                    <label class="block text-lg font-bold text-gray-700 leading-tight">${task.q}</label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="input-${task.id}" 
+                            oninput="checkAnswer('${task.id}')"
+                            placeholder="Type your answer..."
+                            class="w-full p-4 rounded-2xl border-2 transition-all outline-none pr-12 font-medium border-slate-200 focus:border-blue-500"
+                        >
+                        <div id="icon-${task.id}" class="absolute right-4 top-1/2 -translate-y-1/2 hidden">
+                            <svg class="text-green-600 animate-bounce" width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L9 10.586l3.293-3.293a1 1 0 011.414 1.414z"/></svg>
+                        </div>
+                    </div>
+                    <div class="flex justify-end items-center px-2">
+                        <span id="feedback-${task.id}" class="text-xs font-black uppercase tracking-tighter hidden text-orange-600">Keep Typing...</span>
+                    </div>
+                </div>
+            `).join('');
+            const dotContainer = document.getElementById('mastery-dots');
+            dotContainer.innerHTML = progressTasks.map(() => `<div class="mastery-dot w-8 h-2 rounded-full bg-slate-700 transition-all duration-700"></div>`).join('');
+        }
+
+        function checkAnswer(id) {
+            const val = document.getElementById(`input-${id}`).value.toLowerCase().trim();
+            const icon = document.getElementById(`icon-${id}`);
+            const feedback = document.getElementById(`feedback-${id}`);
+            const inputField = document.getElementById(`input-${id}`);
+            let correct = false;
+            switch(id) {
+                case 'q1': correct = (val.includes("share") || val.includes("sharing")) && (val.includes("electron") || val.includes("pair")) && val.includes("non-metal"); break;
+                case 'q2': correct = val.includes("chain") || val.includes("monomer") || val.includes("repeated"); break;
+                case 'q3': correct = (val.includes("wool")?1:0) + (val.includes("silk")?1:0) + (val.includes("wood")?1:0) + (val.includes("cotton")?1:0) >= 2; break;
+                case 'q4': correct = val === "3" || val === "three"; break;
+                case 'q5': correct = val === "1" || val === "one"; break;
+            }
+            if(val === "") {
+                icon.classList.add('hidden'); feedback.classList.add('hidden');
+                inputField.classList.remove('border-green-500', 'bg-green-50', 'border-orange-200', 'bg-orange-50');
+                inputField.classList.add('border-slate-200');
+            } else if(correct) {
+                icon.classList.remove('hidden'); feedback.innerText = "Correct!";
+                feedback.classList.remove('hidden', 'text-orange-600'); feedback.classList.add('text-green-600');
+                inputField.classList.remove('border-slate-200', 'border-orange-200', 'bg-orange-50'); inputField.classList.add('border-green-500', 'bg-green-50');
+            } else {
+                icon.classList.add('hidden'); feedback.innerText = "Keep Typing...";
+                feedback.classList.remove('hidden', 'text-green-600'); feedback.classList.add('text-orange-600');
+                inputField.classList.remove('border-slate-200', 'border-green-500', 'bg-green-50'); inputField.classList.add('border-orange-200', 'bg-orange-50');
+            }
+            updateMasterySummary();
+        }
+
+        function updateMasterySummary() {
+            const inputs = progressTasks.map(t => document.getElementById(`input-${t.id}`).classList.contains('border-green-500'));
+            const dots = document.querySelectorAll('.mastery-dot');
+            const text = document.getElementById('mastery-text');
+            let score = 0;
+            inputs.forEach((isCorrect, i) => {
+                if(isCorrect) { dots[i].classList.add('bg-green-500', 'shadow-[0_0_15px_#22c55e]'); dots[i].classList.remove('bg-slate-700'); score++; }
+                else { dots[i].classList.remove('bg-green-500', 'shadow-[0_0_15px_#22c55e]'); dots[i].classList.add('bg-slate-700'); }
+            });
+            if(score === 5) text.innerText = "Science Master!";
+            else if(score > 2) text.innerText = "Making Progress!";
+            else text.innerText = "Keep Studying";
+        }
+
+        window.onload = () => { initKeywords(); initExamples(); initProgressCheck(); setSimTarget('H2'); };
+    </script>
+</body>
+</html>
